@@ -10,10 +10,11 @@ from sklearn.compose import ColumnTransformer
 from sklearn.experimental import enable_iterative_imputer
 from sklearn.impute import IterativeImputer
 import matplotlib.pyplot as plt
+import joblib
 
 
 df = pd.read_csv(
-    'Inventory and Offers and discounts decisions/ecommerce_synthetic_seasonal_hard_dataset.csv'
+    r'c:\Users\Ahmed\Desktop\E-Commerce Services\Inventory and Offers and discounts decisions\ecommerce_synthetic_seasonal_hard_dataset.csv'
 )
 
 df = df.drop_duplicates()
@@ -279,6 +280,14 @@ future_predictions_df.to_excel(
     'future_predictions.xlsx',
     index=False
 )
+
+joblib.dump(best_model, "demand_forecast_model.pkl")
+joblib.dump(FEATURE_COLUMNS, "feature_columns.pkl")
+joblib.dump(BEST_LAGS, "best_lags.pkl")
+joblib.dump(BEST_ROLL, "best_roll.pkl")
+print("Model saved successfully")
+
+
 dff = pd.read_excel('future_predictions.xlsx')
 #print(future_predictions_df)
 'FINAL METRICS'
@@ -287,20 +296,20 @@ dff = pd.read_excel('future_predictions.xlsx')
 product_sales = dff.groupby('product_id')['prediction'].sum().sort_values(ascending=False)
 
 top3_products = product_sales.head(3)
-print(top3_products)
-plt.figure(figsize=(8,5))
-plt.bar(top3_products.index, top3_products.values, color='green')
-plt.title('Top 3 Products by Total Purchases')
-plt.xlabel('Product ID')
-plt.ylabel('Total Purchases')
+#print(top3_products)
+#plt.figure(figsize=(8,5))
+#plt.bar(top3_products.index, top3_products.values, color='green')
+#plt.title('Top 3 Products by Total Purchases')
+#plt.xlabel('Product ID')
+#plt.ylabel('Total Purchases')
 
 
 
 bottom3_products = product_sales.tail(3)
-print(bottom3_products)
-plt.figure(figsize=(8,5))
-plt.bar(bottom3_products.index, bottom3_products.values, color='red')
-plt.title('Bottom 3 Products by Total Purchases')
-plt.xlabel('Product ID')
-plt.ylabel('Total Purchases')
-plt.show()
+#print(bottom3_products)
+#plt.figure(figsize=(8,5))
+#plt.bar(bottom3_products.index, bottom3_products.values, color='red')
+#plt.title('Bottom 3 Products by Total Purchases')
+#plt.xlabel('Product ID')
+#plt.ylabel('Total Purchases')
+#plt.show()
